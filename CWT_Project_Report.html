@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Web Toolkit — Project Report</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: #1a1a2e; line-height: 1.7; background: #fff; padding: 40px 60px; max-width: 900px; margin: 0 auto; }
+        @media print { body { padding: 20px 40px; } .no-print { display: none; } }
+        h1 { font-size: 32px; font-weight: 800; color: #0f172a; border-bottom: 4px solid #0a66c2; padding-bottom: 12px; margin-bottom: 8px; }
+        .subtitle { font-size: 15px; color: #64748b; margin-bottom: 30px; }
+        h2 { font-size: 22px; font-weight: 700; color: #0a66c2; margin: 35px 0 12px 0; border-left: 4px solid #0a66c2; padding-left: 12px; }
+        h3 { font-size: 17px; font-weight: 700; color: #1e293b; margin: 20px 0 8px 0; }
+        h4 { font-size: 15px; font-weight: 600; color: #334155; margin: 14px 0 6px 0; }
+        p, li { font-size: 14px; color: #334155; margin-bottom: 8px; }
+        ul, ol { padding-left: 22px; margin-bottom: 12px; }
+        li { margin-bottom: 4px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0 20px 0; font-size: 13px; }
+        th { background: #0a66c2; color: #fff; padding: 10px 12px; text-align: left; font-weight: 600; }
+        td { padding: 8px 12px; border-bottom: 1px solid #e2e8f0; }
+        tr:nth-child(even) { background: #f8fafc; }
+        code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 13px; color: #0f172a; font-family: 'Consolas', monospace; }
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; margin: 2px; }
+        .badge-blue { background: #dbeafe; color: #1d4ed8; }
+        .badge-green { background: #dcfce7; color: #166534; }
+        .badge-purple { background: #ede9fe; color: #6d28d9; }
+        .badge-orange { background: #ffedd5; color: #c2410c; }
+        .badge-red { background: #fef2f2; color: #b91c1c; }
+        .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin: 12px 0; }
+        .card h3 { margin-top: 0; }
+        .toc { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 20px 28px; margin: 20px 0; }
+        .toc h3 { color: #0369a1; margin-top: 0; }
+        .toc ol { counter-reset: toc; list-style: none; padding-left: 0; }
+        .toc li { counter-increment: toc; margin-bottom: 6px; font-size: 14px; }
+        .toc li::before { content: counter(toc) ". "; font-weight: 700; color: #0a66c2; }
+        .flow { background: #fefce8; border: 1px solid #fde68a; border-radius: 8px; padding: 14px 18px; margin: 10px 0; font-size: 13px; }
+        .flow-arrow { color: #0a66c2; font-weight: 700; }
+        .page-break { page-break-before: always; }
+        .cover-meta { display: flex; gap: 30px; flex-wrap: wrap; margin: 20px 0; }
+        .cover-meta div { font-size: 13px; color: #64748b; }
+        .cover-meta strong { color: #1e293b; }
+        .print-btn { position: fixed; bottom: 30px; right: 30px; background: #0a66c2; color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 16px rgba(10,102,194,0.3); z-index: 100; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px; }
+        .print-btn:hover { background: #004182; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(10,102,194,0.4); }
+        .print-btn:disabled { background: #64748b; cursor: not-allowed; transform: none; }
+        .print-btn .spinner { display: none; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+        .print-btn.loading .spinner { display: inline-block; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<button class="print-btn no-print" id="savePdfBtn" onclick="saveAsPDF()">
+    <span class="spinner"></span>
+    <span class="btn-text">📄 Save as PDF</span>
+</button>
+
+<script>
+function saveAsPDF() {
+    const btn = document.getElementById('savePdfBtn');
+    const btnText = btn.querySelector('.btn-text');
+    
+    // Show loading state
+    btn.classList.add('loading');
+    btn.disabled = true;
+    btnText.textContent = 'Generating PDF...';
+    
+    // Clone the body to remove the button from the PDF
+    const element = document.body;
+    
+    const opt = {
+        margin:       [10, 12, 10, 12],
+        filename:     'CWT_Project_Report.pdf',
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true, scrollY: 0, windowWidth: 900 },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+    };
+
+    html2pdf().set(opt).from(element).save().then(function() {
+        // Reset button state
+        btn.classList.remove('loading');
+        btn.disabled = false;
+        btnText.textContent = '📄 Save as PDF';
+    }).catch(function(err) {
+        console.error('PDF generation failed:', err);
+        btn.classList.remove('loading');
+        btn.disabled = false;
+        btnText.textContent = '📄 Save as PDF';
+        alert('PDF generation failed. Please try again.');
+    });
+}
+</script>
+
+<!-- ==================== COVER PAGE ==================== -->
+<h1>🔐 Cyber Web Toolkit (CWT)</h1>
+<p class="subtitle">Comprehensive Project Documentation & Technical Report</p>
+<div class="cover-meta">
+    <div><strong>Version:</strong> 1.0.0</div>
+    <div><strong>Date:</strong> March 2026</div>
+    <div><strong>Platform:</strong> Web Application</div>
+    <div><strong>Author:</strong> Bharath</div>
+</div>
+
+<!-- ==================== TABLE OF CONTENTS ==================== -->
+<div class="toc">
+    <h3>📑 Table of Contents</h3>
+    <ol>
+        <li>Project Overview</li>
+        <li>Technology Stack</li>
+        <li>Python Libraries & Dependencies</li>
+        <li>Project Architecture & File Structure</li>
+        <li>Authentication System (Login/Signup)</li>
+        <li>Dashboard & Navigation</li>
+        <li>Tool 1 — Metadata Scanner (Meta@Map)</li>
+        <li>Tool 2 — Suspicious QR Detector</li>
+        <li>Tool 3 — File Integrity Checker</li>
+        <li>Tool 4 — CrYpTo_LaB (Crypto Lab)</li>
+        <li>AI Help Assistant</li>
+        <li>Settings & User Preferences</li>
+        <li>Database Design</li>
+        <li>Frontend Design & UI/UX</li>
+        <li>Security Considerations</li>
+    </ol>
+</div>
+
+<!-- ==================== 1. PROJECT OVERVIEW ==================== -->
+<h2>1. Project Overview</h2>
+<p><strong>Cyber Web Toolkit (CWT)</strong> is a full-stack cybersecurity web application that provides a unified dashboard to access multiple security tools. It is designed for cybersecurity analysts, penetration testers, students, and security enthusiasts.</p>
+<p>The application provides four core tools:</p>
+<ul>
+    <li><strong>Meta@Map (Metadata Scanner)</strong> — Extract hidden metadata from images/documents, including GPS location on a map</li>
+    <li><strong>Suspicious QR Detector</strong> — Scan QR codes via camera or image upload and analyze URLs for phishing/threats</li>
+    <li><strong>File Integrity Checker</strong> — Verify file integrity through SHA-256 cryptographic hash comparison</li>
+    <li><strong>CrYpTo_LaB</strong> — CyberChef-inspired cryptography playground with encoding, encryption, hashing, and text operations</li>
+</ul>
+<p>Supporting features include a secure login/signup system, an AI chatbot for help, customizable settings, and a dark-themed responsive UI.</p>
+
+<!-- ==================== 2. TECH STACK ==================== -->
+<h2>2. Technology Stack</h2>
+<table>
+    <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+    <tr><td><strong>Backend</strong></td><td>Python 3 + Flask 3.1</td><td>Web server, routing, API endpoints, file processing</td></tr>
+    <tr><td><strong>Frontend</strong></td><td>HTML5, CSS3, Vanilla JavaScript</td><td>User interface, interactions, client-side crypto</td></tr>
+    <tr><td><strong>Database</strong></td><td>SQLite3</td><td>User accounts, file integrity records, scan history</td></tr>
+    <tr><td><strong>Templating</strong></td><td>Jinja2 (via Flask)</td><td>Server-side HTML rendering with dynamic data</td></tr>
+    <tr><td><strong>Typography</strong></td><td>Google Fonts (Inter)</td><td>Modern UI typography</td></tr>
+    <tr><td><strong>Maps</strong></td><td>Leaflet.js + OpenStreetMap</td><td>GPS location visualization on interactive maps</td></tr>
+    <tr><td><strong>QR Decoding</strong></td><td>jsQR (client-side)</td><td>Decode QR codes from camera feed or uploaded images</td></tr>
+    <tr><td><strong>PDF Generation</strong></td><td>jsPDF (client) + ReportLab (server)</td><td>Export metadata reports as PDF</td></tr>
+    <tr><td><strong>Encryption</strong></td><td>Web Crypto API (browser)</td><td>AES-256-GCM encryption, SHA-256/512 hashing</td></tr>
+    <tr><td><strong>Architecture</strong></td><td>Flask Blueprints</td><td>Modular tool separation for scalability</td></tr>
+</table>
+
+<!-- ==================== 3. LIBRARIES ==================== -->
+<h2>3. Python Libraries & Dependencies</h2>
+<h3>Core Framework</h3>
+<table>
+    <tr><th>Library</th><th>Version</th><th>Purpose</th></tr>
+    <tr><td><code>Flask</code></td><td>3.1.2</td><td>Web framework — routing, sessions, request handling</td></tr>
+    <tr><td><code>flask-cors</code></td><td>6.0.2</td><td>Cross-Origin Resource Sharing for API endpoints</td></tr>
+    <tr><td><code>Werkzeug</code></td><td>3.1.3</td><td>WSGI utilities, password hashing (PBKDF2), secure filenames</td></tr>
+    <tr><td><code>Jinja2</code></td><td>3.1.6</td><td>HTML templating engine</td></tr>
+</table>
+
+<h3>Image & Metadata Processing</h3>
+<table>
+    <tr><th>Library</th><th>Version</th><th>Purpose</th></tr>
+    <tr><td><code>Pillow (PIL)</code></td><td>11.3.0</td><td>Image opening, EXIF extraction via <code>_getexif()</code> and <code>getexif()</code></td></tr>
+    <tr><td><code>pillow-heif</code></td><td>1.1.1</td><td>HEIF/HEIC image format support (iPhone photos)</td></tr>
+    <tr><td><code>ExifRead</code></td><td>3.5.1</td><td>Fallback EXIF reader for deeper metadata extraction</td></tr>
+    <tr><td><code>piexif</code></td><td>1.1.3</td><td>Second fallback for GPS data extraction from EXIF</td></tr>
+    <tr><td><code>opencv-python</code></td><td>4.12.0</td><td>Computer vision library (image processing support)</td></tr>
+</table>
+
+<h3>Document Processing</h3>
+<table>
+    <tr><th>Library</th><th>Version</th><th>Purpose</th></tr>
+    <tr><td><code>PyPDF2</code></td><td>3.0.1</td><td>Extract metadata from PDF files (author, title, dates)</td></tr>
+    <tr><td><code>python-docx</code></td><td>1.2.0</td><td>Extract metadata from DOCX files (author, title, dates)</td></tr>
+    <tr><td><code>reportlab</code></td><td>4.4.5</td><td>Server-side PDF report generation</td></tr>
+</table>
+
+<h3>QR Code & Security</h3>
+<table>
+    <tr><th>Library</th><th>Version</th><th>Purpose</th></tr>
+    <tr><td><code>pyzbar</code></td><td>0.1.9</td><td>QR/barcode decoding from image data</td></tr>
+    <tr><td><code>qrcode</code></td><td>8.2</td><td>QR code generation</td></tr>
+    <tr><td><code>python-whois</code></td><td>0.9.6</td><td>Domain WHOIS lookup for URL analysis</td></tr>
+    <tr><td><code>tldextract</code></td><td>5.3.0</td><td>Domain/TLD extraction from URLs</td></tr>
+</table>
+
+<h3>Hashing & Cryptography</h3>
+<table>
+    <tr><th>Library</th><th>Version</th><th>Purpose</th></tr>
+    <tr><td><code>hashlib</code> (built-in)</td><td>—</td><td>SHA-256 hash computation for file integrity</td></tr>
+    <tr><td><code>Web Crypto API</code> (browser)</td><td>—</td><td>AES-256-GCM encryption, SHA-256/512 hashing in browser</td></tr>
+</table>
+
+<h3>JavaScript Libraries (CDN)</h3>
+<table>
+    <tr><th>Library</th><th>Purpose</th></tr>
+    <tr><td><code>Leaflet.js 1.9.4</code></td><td>Interactive map rendering with OpenStreetMap tiles</td></tr>
+    <tr><td><code>jsQR 1.4.0</code></td><td>Client-side QR code decoding from camera/image canvas</td></tr>
+    <tr><td><code>jsPDF 2.5.1</code></td><td>Client-side PDF generation for metadata reports</td></tr>
+</table>
+
+<!-- ==================== 4. ARCHITECTURE ==================== -->
+<div class="page-break"></div>
+<h2>4. Project Architecture & File Structure</h2>
+<p>The project uses a <strong>modular Flask Blueprint architecture</strong>. Each tool is an independent Blueprint with its own routes, registered in the main app with a URL prefix.</p>
+<div class="card">
+<pre style="font-size: 12px; line-height: 1.5;">
+cyber_toolkit/
+├── main_app.py              # Main Flask app — auth, routing, settings API
+├── requirements.txt         # Python dependencies
+├── users.db                 # SQLite — user accounts
+├── integrity.db             # SQLite — file integrity records
+│
+├── metadata_scanner/        # BLUEPRINT: Metadata Scanner
+│   ├── __init__.py
+│   └── app.py               # Upload, EXIF extraction, GPS parsing, PDF gen
+│
+├── qr_detector/             # BLUEPRINT: QR Security Scanner
+│   ├── __init__.py
+│   └── app.py               # URL analysis, phishing detection, threat scoring
+│
+├── file_integrity/          # BLUEPRINT: File Integrity Checker
+│   ├── __init__.py
+│   └── app.py               # SHA-256 hashing, baseline comparison, history
+│
+├── templates/               # Jinja2 HTML templates
+│   ├── login.html, signup.html, dashboard.html
+│   ├── metadata.html, qr.html, integrity.html, crypto_lab.html
+│
+├── static/
+│   ├── css/                 # auth.css, style.css, metadata.css, qr.css, integrity.css, crypto.css
+│   ├── js/                  # auth.js, dashboard.js, metadata.js, qr.js, integrity.js, crypto_lab.js, matrix-rain.js
+│   └── images/              # Icons and logos
+│
+└── uploads/                 # User-uploaded files (temporary)
+</pre>
+</div>
+
+<h3>Blueprint Registration</h3>
+<div class="flow">
+    <code>main_app.py</code> registers 3 blueprints:<br>
+    <code>metadata_bp</code> → <code>/metadata/*</code> <span class="flow-arrow">|</span>
+    <code>qr_bp</code> → <code>/qr/*</code> <span class="flow-arrow">|</span>
+    <code>file_integrity_bp</code> → <code>/integrity/*</code><br>
+    CrYpTo_LaB runs entirely client-side (no blueprint needed).
+</div>
+
+<!-- ==================== 5. AUTH SYSTEM ==================== -->
+<h2>5. Authentication System</h2>
+<h3>How It Works</h3>
+<ol>
+    <li><strong>Signup:</strong> User submits username, email, password → password is hashed with <code>Werkzeug's generate_password_hash()</code> using <strong>PBKDF2-SHA256</strong> with a random salt → stored in <code>users.db</code></li>
+    <li><strong>Login:</strong> User submits credentials → <code>check_password_hash()</code> verifies password against stored hash → Flask session created with <code>session['username']</code></li>
+    <li><strong>Protection:</strong> All tool routes use <code>@login_required</code> decorator that checks <code>session['username']</code> and redirects to login if missing</li>
+    <li><strong>Logout:</strong> Removes username from session via <code>session.pop()</code></li>
+</ol>
+
+<h3>UI Effects</h3>
+<ul>
+    <li><strong>Matrix Rain:</strong> Animated canvas background on login/signup using <code>matrix-rain.js</code> — draws random characters falling like The Matrix</li>
+    <li><strong>Lock Animation:</strong> On login submit, a lock-and-key CSS animation plays (key inserts → turns → lock opens → "Access Granted")</li>
+    <li><strong>Dashboard Entrance:</strong> Animated lock opening when arriving from login page</li>
+</ul>
+
+<!-- ==================== 6. DASHBOARD ==================== -->
+<h2>6. Dashboard & Navigation</h2>
+<p>The dashboard is a single-page interface with 5 tab panels:</p>
+<table>
+    <tr><th>Tab</th><th>Content</th></tr>
+    <tr><td><strong>Description</strong></td><td>User profile card, welcome message, project overview cards</td></tr>
+    <tr><td><strong>Tools</strong></td><td>4 tool cards (Metadata, QR, Integrity, Crypto) — each opens in a new tab</td></tr>
+    <tr><td><strong>About</strong></td><td>Project overview, tech stack badges, detailed tool descriptions</td></tr>
+    <tr><td><strong>Help</strong></td><td>AI chatbot assistant with quick-action buttons</td></tr>
+    <tr><td><strong>Settings</strong></td><td>Account, appearance, scan preferences, data management, system info</td></tr>
+</table>
+
+<!-- ==================== 7. METADATA SCANNER ==================== -->
+<div class="page-break"></div>
+<h2>7. Tool 1 — Metadata Scanner (Meta@Map)</h2>
+<h3>Purpose</h3>
+<p>Extracts hidden metadata from uploaded files (images, PDFs, DOCX) including EXIF data, camera info, GPS coordinates, and displays the location on an interactive map.</p>
+
+<h3>How Metadata Extraction Works (Step by Step)</h3>
+<ol>
+    <li>User selects a file → JavaScript creates <code>FormData</code> → <code>POST /metadata/upload</code></li>
+    <li>Flask saves the file with <code>secure_filename()</code> to the uploads directory</li>
+    <li><code>mimetypes.guess_type()</code> detects file type → routes to the appropriate extractor</li>
+    <li><strong>For Images:</strong>
+        <ul>
+            <li><strong>PIL/Pillow</strong> opens the image → extracts basic info (format, mode, resolution, bit depth, animation)</li>
+            <li><code>image._getexif()</code> extracts EXIF tags (camera make/model, date, exposure, ISO, etc.)</li>
+            <li><code>image.getexif().get_ifd(0x8825)</code> reads GPS IFD for coordinates</li>
+            <li><strong>Fallback 1:</strong> <code>exifread</code> library processes raw EXIF bytes for deeper extraction</li>
+            <li><strong>Fallback 2:</strong> <code>piexif</code> library attempts GPS extraction if previous methods fail</li>
+        </ul>
+    </li>
+    <li><strong>For PDFs:</strong> <code>PyPDF2.PdfReader</code> extracts document metadata (author, title, creator, dates)</li>
+    <li><strong>For DOCX:</strong> <code>python-docx</code> reads <code>core_properties</code> (author, title, subject, created/modified dates)</li>
+</ol>
+
+<h3>How GPS Location Works</h3>
+<div class="flow">
+    EXIF GPSInfo tag → Extract GPSLatitude, GPSLongitude (as degrees/minutes/seconds) → Convert DMS to decimal degrees using: <code>degrees + minutes/60 + seconds/3600</code> → Apply N/S and E/W reference (S and W are negative) → Send coordinates to frontend → <strong>Leaflet.js</strong> renders OpenStreetMap with a pin marker at exact coordinates
+</div>
+
+<h3>How SHA-256 File Hash Works</h3>
+<div class="flow">
+    File is read in 4096-byte chunks → Each chunk is fed to Python's <code>hashlib.sha256()</code> → After all chunks are processed, <code>.hexdigest()</code> produces a 64-character hexadecimal string uniquely identifying the file content
+</div>
+
+<h3>PDF Report Export</h3>
+<p>Client-side: <code>jsPDF</code> generates a PDF with file name and all metadata key-value pairs. Server-side: <code>ReportLab</code> can also generate styled PDF reports.</p>
+
+<!-- ==================== 8. QR DETECTOR ==================== -->
+<h2>8. Tool 2 — Suspicious QR Detector</h2>
+<h3>Purpose</h3>
+<p>Scans QR codes (via live camera or uploaded image) to decode the embedded URL, then analyzes it for phishing, typosquatting, and other security threats.</p>
+
+<h3>How Camera QR Scanning Works</h3>
+<ol>
+    <li><code>navigator.mediaDevices.getUserMedia()</code> accesses the device camera (rear-facing preferred)</li>
+    <li>Video stream renders to a <code>&lt;video&gt;</code> element</li>
+    <li><code>requestAnimationFrame()</code> loop continuously captures frames</li>
+    <li>Each frame is drawn to a hidden <code>&lt;canvas&gt;</code> → <code>getImageData()</code> extracts pixel data</li>
+    <li><strong>jsQR library</strong> processes the pixel data to detect and decode QR code patterns</li>
+    <li>When a QR code is found, camera stops and the decoded URL is sent for analysis</li>
+</ol>
+
+<h3>How Image Upload QR Detection Works</h3>
+<ol>
+    <li>User uploads an image → <code>FileReader.readAsDataURL()</code> reads the file</li>
+    <li>Image is drawn onto a hidden <code>&lt;canvas&gt;</code></li>
+    <li><code>canvas.getImageData()</code> extracts raw pixel array</li>
+    <li><strong>jsQR</strong> scans the pixel data for QR code finder patterns (the 3 corner squares)</li>
+    <li>If found, decodes the binary data within the QR grid into a URL string</li>
+</ol>
+
+<h3>URL Threat Analysis (10 Security Checks)</h3>
+<table>
+    <tr><th>#</th><th>Check</th><th>What It Detects</th><th>Severity</th></tr>
+    <tr><td>1</td><td>Direct IP Address</td><td>URL uses raw IP instead of domain name</td><td>🔴 High</td></tr>
+    <tr><td>2</td><td>Typosquatting</td><td>Domain mimics known brands (Levenshtein distance 1-3)</td><td>🔴 Critical</td></tr>
+    <tr><td>3</td><td>Insecure HTTP Payment</td><td>Payment page using HTTP instead of HTTPS</td><td>🔴 Critical</td></tr>
+    <tr><td>4</td><td>Suspicious Redirects</td><td>URL contains redirect parameters (redirect, goto, next)</td><td>🔴 High</td></tr>
+    <tr><td>5</td><td>Pre-filled Amounts</td><td>QR contains predefined payment amounts</td><td>🟡 Medium</td></tr>
+    <tr><td>6</td><td>Phishing Keywords</td><td>2+ keywords like "login", "verify", "suspend" in URL</td><td>🔴 High</td></tr>
+    <tr><td>7</td><td>Suspicious TLD</td><td>Domain uses risky TLDs (.tk, .ml, .xyz, etc.)</td><td>🟡 Medium</td></tr>
+    <tr><td>8</td><td>Excessive Subdomains</td><td>3+ subdomains used to confuse users</td><td>🟡 Medium</td></tr>
+    <tr><td>9</td><td>URL Obfuscation</td><td>Obfuscation patterns (@, %2F, ..) in URL</td><td>🔴 High</td></tr>
+    <tr><td>10</td><td>Homograph Attack</td><td>Unicode characters mimicking Latin letters in domain</td><td>🔴 Critical</td></tr>
+</table>
+<p>The overall risk level is determined by the highest severity found: <span class="badge badge-green">Safe</span> <span class="badge badge-orange">Low/Medium</span> <span class="badge badge-red">High/Critical</span></p>
+
+<!-- ==================== 9. FILE INTEGRITY ==================== -->
+<div class="page-break"></div>
+<h2>9. Tool 3 — File Integrity Checker</h2>
+<h3>Purpose</h3>
+<p>Verifies whether a file has been tampered with by computing and comparing SHA-256 cryptographic hashes. Maintains a database of file baselines and change history.</p>
+
+<h3>How It Works</h3>
+<ol>
+    <li><strong>First Upload (Baseline):</strong> File is uploaded → SHA-256 hash is computed by reading the file in 4096-byte chunks → hash + filename + size + timestamp stored in SQLite as the <strong>baseline</strong> → Status: <span class="badge badge-blue">Original</span></li>
+    <li><strong>Subsequent Upload (Verification):</strong> Same filename uploaded again → new SHA-256 hash computed → compared against stored baseline hash</li>
+    <li><strong>If hashes match:</strong> File is unchanged → Status: <span class="badge badge-green">Verified ✅</span></li>
+    <li><strong>If hashes differ:</strong> File has been modified → Status: <span class="badge badge-red">Modified ⚠️</span></li>
+    <li>Every check is logged in the <code>history</code> table with hash, size, status, and timestamp</li>
+</ol>
+
+<h3>Why SHA-256?</h3>
+<p>SHA-256 produces a unique 256-bit (64 hex character) fingerprint. Even a <strong>single bit change</strong> in the file produces a completely different hash (avalanche effect), making it virtually impossible for a tampered file to have the same hash.</p>
+
+<!-- ==================== 10. CRYPTO LAB ==================== -->
+<h2>10. Tool 4 — CrYpTo_LaB</h2>
+<h3>Purpose</h3>
+<p>A CyberChef-inspired cryptography playground that runs <strong>entirely in the browser</strong> (no server needed). Supports encoding, encryption, hashing, and text operations with a drag-and-drop recipe pipeline.</p>
+
+<h3>Supported Operations (28 Total)</h3>
+<table>
+    <tr><th>Category</th><th>Operations</th><th>How They Work</th></tr>
+    <tr><td><strong>Encoding (10)</strong></td><td>Base64, Hex, Binary, URL, Morse (encode + decode each)</td><td><code>btoa()/atob()</code> for Base64, <code>charCodeAt().toString(16)</code> for Hex, <code>encodeURIComponent()</code> for URL, lookup table for Morse</td></tr>
+    <tr><td><strong>Classical Ciphers (6)</strong></td><td>Caesar, Caesar Decrypt, ROT13, Vigenère Encrypt/Decrypt, Atbash, XOR</td><td>Caesar: shift each letter by N positions using modular arithmetic. Vigenère: polyalphabetic substitution using a repeating key. Atbash: reverse alphabet (A↔Z). XOR: bitwise XOR with key bytes.</td></tr>
+    <tr><td><strong>Modern Encryption (2)</strong></td><td>AES-256-GCM Encrypt/Decrypt</td><td>Uses <strong>Web Crypto API</strong>: password → SHA-256 → AES key → encrypt with random 12-byte IV → prepend IV to ciphertext → Base64 encode output</td></tr>
+    <tr><td><strong>Hashing (3)</strong></td><td>SHA-256, SHA-512, MD5 (simulated)</td><td>SHA-256/512: <code>crypto.subtle.digest()</code> produces fixed-size hash. MD5-like: simple client-side hash for demonstration.</td></tr>
+    <tr><td><strong>Text Ops (5)</strong></td><td>Reverse, Uppercase, Lowercase, Remove Spaces, Character Count</td><td>Standard JavaScript string methods</td></tr>
+</table>
+
+<h3>How AES-256-GCM Encryption Works (Step by Step)</h3>
+<div class="flow">
+    1. User enters plaintext + password<br>
+    2. Password → <code>crypto.subtle.digest('SHA-256')</code> → 256-bit key<br>
+    3. Generate random 12-byte IV (Initialization Vector) via <code>crypto.getRandomValues()</code><br>
+    4. <code>crypto.subtle.encrypt({name: 'AES-GCM', iv}, key, data)</code> → ciphertext + auth tag<br>
+    5. Prepend IV to ciphertext → Base64 encode → output<br>
+    <strong>Decryption:</strong> Base64 decode → extract IV (first 12 bytes) → extract ciphertext → decrypt with same password-derived key
+</div>
+
+<h3>Recipe Pipeline & Auto-Bake</h3>
+<ul>
+    <li><strong>Recipe Mode:</strong> Drag operations from the left panel into the recipe zone. Multiple operations chain together — output of step N becomes input of step N+1.</li>
+    <li><strong>Auto-Bake:</strong> When enabled, the recipe reruns automatically whenever input text or settings change.</li>
+    <li><strong>Single Op Mode:</strong> Click an operation to apply it directly without adding to the recipe.</li>
+</ul>
+
+<!-- ==================== 11. AI ASSISTANT ==================== -->
+<h2>11. AI Help Assistant</h2>
+<p>The Help tab contains a <strong>keyword-based chatbot</strong> built with JavaScript. It uses a knowledge base (KB) dictionary mapping topics to detailed answers.</p>
+<h3>How It Works</h3>
+<ol>
+    <li>User types a question → text is converted to lowercase</li>
+    <li>Each KB entry's keywords are scored against the query (keyword match = 2 points, full phrase match = 5 points)</li>
+    <li>The answer with the highest score (≥2) is returned</li>
+    <li>Fallback responses handle greetings, "help", and unknown queries</li>
+    <li>Quick-action buttons provide pre-built questions for each tool</li>
+</ol>
+<p>The KB covers: all 4 tools, login, settings, uploads, dashboard navigation, hashing concepts, EXIF data, phishing, and encryption.</p>
+
+<!-- ==================== 12. SETTINGS ==================== -->
+<h2>12. Settings & User Preferences</h2>
+<table>
+    <tr><th>Section</th><th>Features</th><th>Storage</th></tr>
+    <tr><td><strong>Account</strong></td><td>Change username, email, password; toggle 2FA</td><td>SQLite (server API)</td></tr>
+    <tr><td><strong>Appearance</strong></td><td>Dark theme, 6 accent colors, 3 font sizes</td><td>localStorage (client)</td></tr>
+    <tr><td><strong>Scan Prefs</strong></td><td>Max upload size, deep scan toggle, auto-delete files</td><td>localStorage (client)</td></tr>
+    <tr><td><strong>Data Mgmt</strong></td><td>Clear history, delete uploads, export logs as JSON</td><td>Server API</td></tr>
+    <tr><td><strong>System Info</strong></td><td>App version, server status, API connectivity, DB type</td><td>Live API check</td></tr>
+</table>
+
+<!-- ==================== 13. DATABASE ==================== -->
+<h2>13. Database Design</h2>
+<h3>users.db — User Authentication</h3>
+<table>
+    <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+    <tr><td>id</td><td>INTEGER PK</td><td>Auto-increment user ID</td></tr>
+    <tr><td>username</td><td>TEXT UNIQUE</td><td>Login username</td></tr>
+    <tr><td>email</td><td>TEXT UNIQUE</td><td>User email</td></tr>
+    <tr><td>password_hash</td><td>TEXT</td><td>PBKDF2-SHA256 hashed password with salt</td></tr>
+    <tr><td>created_at</td><td>TIMESTAMP</td><td>Account creation time</td></tr>
+</table>
+
+<h3>integrity.db — File Integrity Records</h3>
+<p><strong>files table:</strong> filename (PK), baseline_hash, last_hash, size, last_checked</p>
+<p><strong>history table:</strong> id (PK), filename, hash, size, status, time</p>
+
+<!-- ==================== 14. FRONTEND DESIGN ==================== -->
+<h2>14. Frontend Design & UI/UX</h2>
+<ul>
+    <li><strong>Dark Theme:</strong> Deep navy/dark backgrounds with cyan (#00f5ff) accent color system via CSS custom properties</li>
+    <li><strong>Glassmorphism:</strong> Semi-transparent cards with backdrop blur and subtle borders</li>
+    <li><strong>Animations:</strong> CSS keyframe animations for page transitions, hover effects, loading spinners, particle backgrounds, and the lock-unlock login sequence</li>
+    <li><strong>Matrix Rain:</strong> Canvas-based falling character animation on auth pages</li>
+    <li><strong>Particle Background:</strong> Floating CSS-animated particles on dashboard and integrity pages</li>
+    <li><strong>Responsive:</strong> Flex/Grid layouts that adapt to different screen sizes</li>
+    <li><strong>6 CSS files:</strong> auth.css (4KB), style.css (34KB), metadata.css (5KB), qr.css (14KB), integrity.css (4KB), crypto.css (28KB)</li>
+</ul>
+
+<!-- ==================== 15. SECURITY ==================== -->
+<h2>15. Security Considerations</h2>
+<ul>
+    <li><strong>Password Storage:</strong> PBKDF2-SHA256 with random salt (never stored in plaintext)</li>
+    <li><strong>Session Management:</strong> Flask server-side sessions with secret key</li>
+    <li><strong>Input Sanitization:</strong> <code>secure_filename()</code> prevents path traversal on uploads</li>
+    <li><strong>SQL Injection Prevention:</strong> Parameterized queries (<code>?</code> placeholders) throughout</li>
+    <li><strong>XSS Protection:</strong> Jinja2 auto-escapes template variables; <code>escapeHtml()</code> in JavaScript</li>
+    <li><strong>CORS:</strong> Flask-CORS configured for API endpoints</li>
+    <li><strong>File Size Limit:</strong> <code>MAX_CONTENT_LENGTH = 50 MB</code> prevents abuse</li>
+    <li><strong>Client-side Crypto:</strong> AES encryption keys never leave the browser (Web Crypto API)</li>
+</ul>
+
+<hr style="margin-top: 40px; border: 1px solid #e2e8f0;">
+<p style="text-align: center; color: #94a3b8; font-size: 12px; margin-top: 20px;">
+    Cyber Web Toolkit (CWT) v1.0.0 — Project Documentation — March 2026<br>
+    Generated for academic/professional reference purposes
+</p>
+
+</body>
+</html>

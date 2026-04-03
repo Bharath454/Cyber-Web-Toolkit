@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>🛡 File Integrity Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/integrity.css') }}">
+</head>
+
+<body>
+
+       <div class="bg-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <a href="/dashboard" class="back-link">← Dashboard</a>
+            <span class="topbar-divider"></span>
+            <div class="topbar-brand">
+                <span class="topbar-logo">🛡️</span>
+                <span class="topbar-title">File Integrity Checker</span>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <span class="topbar-tagline">Track changes intelligently →</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>🛡 File Integrity Checker</h1>
+        <p class="subtitle">Upload the same file again to detect modification</p>
+
+        <div class="upload-box">
+            <input type="file" id="file">
+            <button onclick="upload()">Upload / Check</button>
+        </div>
+
+        <h2 class="tracked">Tracked Files</h2>
+        <div class="file-list">
+            {% for f in files %}
+            <div class="file-item" onclick="openHistory('{{f.filename}}')">
+                <div class="file-info">
+                    <b>{{f.filename}}</b> — {{f.size}} Bytes
+                </div>
+                <div class="file-actions" onclick="event.stopPropagation()">
+                    <input type="file" id="update-{{loop.index}}" style="display:none;" onchange="uploadUpdate('{{f.filename}}', this)">
+                    <button class="verify-btn" onclick="document.getElementById('update-{{loop.index}}').click()" title="Verify a new version of this tracked file">
+                        ↻ Update / Verify
+                    </button>
+                    <button class="remove-btn" onclick="removeFile(event, '{{f.filename}}')">
+                        ✖ Remove
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div id="toast" style="visibility:hidden; min-width:250px; background-color:#333; color:#fff; text-align:center; border-radius:8px; padding:16px; position:fixed; z-index:9999; bottom:30px; right:30px; box-shadow:0 4px 12px rgba(0,0,0,0.15); font-weight:600; opacity:0; transition:opacity 0.3s, bottom 0.3s;"></div>
+
+    <div id="modal" class="modal">
+        <div class="modal-box">
+            <span class="close" onclick="closeModal()">×</span>
+            <h3 id="modal-title"></h3>
+            <div id="history"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/integrity.js') }}"></script>
+</body>
+
+</html>

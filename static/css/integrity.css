@@ -1,0 +1,374 @@
+body {
+    font-family: Segoe UI, sans-serif;
+    background: #001f4c;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+h1, .subtitle {
+    text-align: center;
+    color: white;
+}
+
+.upload-box {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: white;
+    align-items: center;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.upload-box input[type="file"] {
+    flex: 1;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.upload-box button {
+    background: #1976d2;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+.tracked{
+    color: white;
+}
+.file-item {
+    background: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.file-info {
+    word-break: break-all;
+    padding-right: 15px;
+    flex: 1;
+}
+
+.remove-btn {
+    background: #e53935;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.remove-btn:hover {
+    background: #b71c1c;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1001;
+}
+
+.modal-box {
+    background: white;
+    padding: 20px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    border-radius: 12px;
+    overflow-y: auto;
+    position: relative;
+}
+
+.modal-box span {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 25px;
+    cursor: pointer;
+    color: #666;
+    line-height: 1;
+}
+
+.modal-box span:hover {
+    color: #000;
+}
+
+.history.original { background: #e3f2fd; padding: 10px; margin: 8px 0; border-radius: 6px; }
+.history.verified { background: #e8f5e9; padding: 10px; margin: 8px 0; border-radius: 6px; }
+.history.modified { background: #fdecea; padding: 10px; margin: 8px 0; border-radius: 6px; }
+
+body {
+    margin: 0;
+    padding-top: 70px;
+}
+
+.topbar {
+    width: 100%;
+    height: 58px;
+    background: linear-gradient(135deg, #0c2d48 0%, #0a1f36 100%);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.back-link {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.2s ease;
+}
+
+.back-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+}
+
+.topbar-divider {
+    width: 1px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topbar-logo {
+    font-size: 22px;
+}
+
+.topbar-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    background: linear-gradient(135deg, #00d4ff, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.topbar-tagline {
+    font-size: 13px;
+    font-weight: 500;
+    font-style: italic;
+    color: #94a3b8;
+    letter-spacing: 0.3px;
+}
+
+.file-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.verify-btn {
+    background: #2e7d32;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.verify-btn:hover {
+    background: #1b5e20;
+}
+
+/* =========================================================
+   INTEGRITY — RESPONSIVE MEDIA QUERIES
+   ========================================================= */
+
+/* Tablets (max 768px) */
+@media (max-width: 768px) {
+    body {
+        padding-top: 58px;
+        padding-left: 12px;
+        padding-right: 12px;
+        padding-bottom: 16px;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .topbar {
+        padding: 0 14px;
+        height: 52px;
+    }
+
+    .topbar-title {
+        font-size: 15px;
+    }
+
+    .topbar-tagline {
+        display: none;
+    }
+
+    .upload-box {
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .upload-box input[type="file"] {
+        width: 100%;
+    }
+
+    .upload-box button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .file-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .file-actions {
+        flex-wrap: wrap;
+    }
+
+    .remove-btn,
+    .verify-btn {
+        font-size: 12px;
+        padding: 5px 12px;
+    }
+
+    .modal-box {
+        padding: 16px;
+        width: 95%;
+    }
+}
+
+/* Small phones (max 480px) */
+@media (max-width: 480px) {
+    .topbar {
+        padding: 0 10px;
+        height: 48px;
+    }
+
+    .topbar-title {
+        font-size: 14px;
+    }
+
+    .back-link {
+        font-size: 11px;
+        padding: 4px 8px;
+    }
+
+    .topbar-divider {
+        height: 22px;
+    }
+
+    body {
+        padding-top: 54px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    .file-item {
+        padding: 10px 14px;
+    }
+
+    .file-info {
+        font-size: 13px;
+    }
+}
+
+/* Very small phones (max 360px) */
+@media (max-width: 360px) {
+    .topbar-logo {
+        display: none;
+    }
+
+    .topbar-title {
+        font-size: 13px;
+    }
+
+    h1 {
+        font-size: 18px;
+    }
+
+    .upload-box {
+        padding: 10px;
+    }
+
+    .file-item {
+        padding: 8px 10px;
+    }
+}

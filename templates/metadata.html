@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta@Map</title>
+    <meta name="description" content="Extract metadata from any file — images, documents, audio, video, archives, code, and more.">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="icon" href="{{ url_for('static', filename='images/location.png') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/metadata.css') }}">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div style="display: flex;gap: 5px;">
+            <img src="../static/images/location.png" class="loco" height="30px" width="30px">
+            <div class="logo">Meta@Map</div>
+        </div>
+
+        <div class="logo1">Extract Metadata From Any File →</div>
+    </header>
+
+    <div class="container">
+
+        <!-- Supported info banner -->
+        <div class="supported-banner" id="supportedBanner">
+            <!-- <div class="banner-title">📂 Supported File Types</div> -->
+            <!-- <div class="banner-chips">
+                <span class="chip chip-image">🖼️ Images</span>
+                <span class="chip chip-doc">📄 PDF</span>
+                <span class="chip chip-doc">📝 DOCX</span>
+                <span class="chip chip-doc">📊 PPTX</span>
+                <span class="chip chip-data">📈 XLSX/CSV</span>
+                <span class="chip chip-audio">🎵 Audio</span>
+                <span class="chip chip-video">🎬 Video</span>
+                <span class="chip chip-archive">📦 ZIP</span>
+                <span class="chip chip-code">💻 Code/Text</span>
+                <span class="chip chip-generic">📋 JSON/XML</span>
+                <span class="chip chip-generic">🔧 Any File</span>
+            </div> -->
+        <!-- </div> -->
+
+        <div class="upload-box">
+            <input type="file" id="fileInput">
+            <button onclick="uploadFile()">🔍 Analyze</button>
+            <button onclick="clearAll()" class="btn-clear">✕ Clear</button>
+        </div>
+
+        <img id="previewImg">
+
+        <div id="loader" class="loader" style="display:none;"></div>
+
+        <div id="metadata" class="metadata"></div>
+
+        <button id="downloadPdfBtn" style="margin-top:15px; display:none;">
+            📥 Download Metadata as PDF
+        </button>
+
+        <div id="map" class="map"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="{{ url_for('static', filename='js/metadata.js') }}"></script>
+</body>
+</html>

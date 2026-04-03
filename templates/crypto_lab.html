@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoKit — Cyber Crypto Decoder</title>
+    <meta name="description"
+        content="Professional CyberChef-style cryptography toolkit for encoding, decoding, encryption, hashing, and text operations.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/crypto.css') }}">
+</head>
+
+<body>
+
+    
+    <nav class="top-navbar">
+        <div class="nav-brand">
+            <div class="nav-logo">🔐</div>
+            <div>
+                <div class="nav-title">CrYpTo_LaB</div>
+                <div class="nav-subtitle">Cyber Crypto Decoder</div>
+            </div>
+        </div>
+        <div class="nav-actions">
+            <div class="mode-tabs">
+                <button class="mode-tab active" onclick="setMode('recipe')" id="modeRecipe">Recipe</button>
+                <button class="mode-tab" onclick="setMode('single')" id="modeSingle">Single Op</button>
+            </div>
+            <div class="auto-bake-indicator on" id="autoBakeIndicator" onclick="toggleAutoBake()"
+                style="cursor:pointer;" data-tooltip="Toggle auto-bake">
+                <span class="auto-bake-dot"></span>
+                Auto Bake
+            </div>
+        </div>
+    </nav>
+
+    
+    <div class="app-container" id="appContainer">
+
+        
+        <div class="operations-panel">
+            <div class="panel-header">
+                <div class="panel-header-icon ops-icon">⚡</div>
+                <h3>Operations</h3>
+            </div>
+            <div class="search-container">
+                <div class="search-input-wrap">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Filter operations…"
+                        autocomplete="off">
+                </div>
+            </div>
+            <div class="category-tabs" id="categoryTabs"></div>
+            <div class="ops-list" id="opsList"></div>
+        </div>
+
+        
+        <div class="recipe-panel" id="recipePanel">
+            <div class="panel-header">
+                <div class="panel-header-icon recipe-icon">🧪</div>
+                <h3>Recipe</h3>
+            </div>
+            <div class="recipe-drop-zone" id="recipeDropZone" ondragover="handleRecipeDragOver(event)"
+                ondragleave="handleRecipeDragLeave(event)" ondrop="handleRecipeDrop(event)">
+                <div class="recipe-empty" id="recipeEmpty">
+                    <div class="recipe-empty-icon">🧩</div>
+                    <h4>Drop operations here</h4>
+                    <p>Drag operations from the left panel<br>to build your recipe pipeline</p>
+                </div>
+            </div>
+            <div class="recipe-actions">
+                <button class="recipe-btn bake-btn" id="bakeBtn" onclick="bakeRecipe()">
+                    ▶ BAKE
+                </button>
+                <button class="recipe-btn clear-btn" onclick="clearRecipe()">
+                    ✕ Clear
+                </button>
+            </div>
+        </div>
+
+        
+        <div class="io-panel" id="ioPanel">
+            
+            <div class="io-section">
+                <div class="io-header">
+                    <div class="io-header-left">
+                        <span class="io-label-icon">📥</span>
+                        <span class="io-label">Input</span>
+                        <span class="io-badge" id="inputSize">0 B</span>
+                    </div>
+                    <div class="io-header-actions">
+                        <button class="io-action-btn" onclick="pasteFromClipboard()" data-tooltip="Paste">📋
+                            Paste</button>
+                        <button class="io-action-btn" onclick="clearInput()" data-tooltip="Clear">✕ Clear</button>
+                    </div>
+                </div>
+                <div class="io-textarea-wrap">
+                    <textarea class="io-textarea" id="inputText"
+                        placeholder="Enter your input text here...&#10;&#10;Tip: Drag operations from the left panel into the Recipe area, then click BAKE to process."></textarea>
+                </div>
+            </div>
+
+            
+            <div class="io-section">
+                <div class="io-header">
+                    <div class="io-header-left">
+                        <span class="io-label-icon">📤</span>
+                        <span class="io-label">Output</span>
+                        <span class="io-badge" id="outputSize">0 B</span>
+                    </div>
+                    <div class="io-header-actions">
+                        <button class="io-action-btn" onclick="copyOutput()" id="copyBtn"
+                            data-tooltip="Copy to clipboard">📋 Copy</button>
+                        <button class="io-action-btn" onclick="useOutputAsInput()" data-tooltip="Move output to input">↩
+                            Use as Input</button>
+                    </div>
+                </div>
+                <div class="io-textarea-wrap">
+                    <textarea class="io-textarea output-text" id="outputText"
+                        placeholder="Output will appear here after baking..." readonly></textarea>
+                </div>
+                <div class="io-status-bar">
+                    <div class="status-info">
+                        <div class="status-item">
+                            <span class="status-dot" id="statusDot"></span>
+                            <span id="statusText">Ready</span>
+                        </div>
+                        <div class="status-item" id="timeInfo"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="welcome-panel" id="welcomePanel" style="display:none;">
+            <div class="welcome-hero">
+                <div class="welcome-logo">🔐</div>
+                <h1>CryptoKit</h1>
+                <p class="welcome-sub">
+                    A professional CyberChef-style cryptography toolkit.<br>
+                    Encode, decode, encrypt, hash, and transform data with a visual recipe pipeline.
+                </p>
+                <div class="features-row">
+                    <div class="feature-box">
+                        <span class="feature-emoji">🔗</span>
+                        <h3>Encoding & Decoding</h3>
+                        <p>Base64, Hex, Binary, URL, Morse Code with instant results</p>
+                    </div>
+                    <div class="feature-box">
+                        <span class="feature-emoji">🛡️</span>
+                        <h3>Encryption</h3>
+                        <p>AES-256-GCM, Caesar, Vigenère, Atbash, XOR, ROT13 ciphers</p>
+                    </div>
+                    <div class="feature-box">
+                        <span class="feature-emoji">🧬</span>
+                        <h3>Pipeline / Hashing</h3>
+                        <p>Chain multiple operations. SHA-256/512 hashing & text transforms</p>
+                    </div>
+                </div>
+                <div class="welcome-tip">
+                    <span class="welcome-tip-icon">💡</span>
+                    <p>Drag an operation from the left panel into the Recipe area to get started. Enable <strong>Auto
+                            Bake</strong> for instant results as you type.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="error-toast" id="errorToast">
+        <span>⚠️</span>
+        <span id="errorToastMsg"></span>
+    </div>
+
+    
+    <script src="{{ url_for('static', filename='js/crypto_lab.js') }}"></script>
+</body>
+
+</html>

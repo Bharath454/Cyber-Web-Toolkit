@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cyber Toolkit Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}?v=3">
+    <link rel="icon" href="{{ url_for('static', filename='images/mainlogo.webp') }}">
+</head>
+
+<body>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <h1> Cyber Web Toolkit <img src="{{ url_for('static', filename='images/lock.png') }}" height="60px"
+                    width="60px"></h1>
+            <p class="subtitle">Secure Access Portal</p>
+
+            <form method="POST" action="{{ url_for('login') }}" autocomplete="off">
+                <div class="input-group">
+                    <input type="text" name="username" required autocomplete="off" placeholder=" ">
+                    <label>Username</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" name="password" id="loginPassword" required autocomplete="new-password" placeholder=" ">
+                    <label>Password</label>
+                    <span class="eye-toggle" onclick="togglePassword('loginPassword', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </span>
+                </div>
+
+                <button type="submit" class="btn">Login</button>
+            </form>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+            <p
+                style="margin-top: 15px; color: #22c55e; font-size: 14px; background: rgba(34,197,94,0.1); padding: 8px 12px; border-radius: 6px;">
+                {{ message }}</p>
+            {% endfor %}
+            {% endwith %}
+
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <p class="switch">
+                Don't have an account?
+                <a href="{{ url_for('signup') }}">Sign up</a>
+            </p>
+
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/matrix-rain.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/auth.js') }}?v=2"></script>
+
+</body>
+
+</html>

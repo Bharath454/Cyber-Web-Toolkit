@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Security Scanner</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/QR.jpg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/qr.css') }}">
+</head>
+
+<body>
+
+    
+    <header class="topbar">
+        <div class="topbar-left">
+            <a href="/dashboard" class="back-link">← Dashboard</a>
+            <span class="topbar-divider"></span>
+            <div class="topbar-brand">
+                <span class="topbar-logo">📱</span>
+                <span class="topbar-title">QR Security Scanner</span>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <span class="topbar-tagline">Detect Suspicious URLs in QR Codes →</span>
+        </div>
+    </header>
+
+    
+    <div class="main-container">
+
+        
+        <div class="panel panel-left">
+            <div class="panel-header">
+                <span class="panel-icon">🛡️</span>
+                <h2>URL Analysis</h2>
+            </div>
+            <div class="panel-body" id="resultPanel">
+                
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">🔍</div>
+                    <h3>No URL Scanned Yet</h3>
+                    <p>Scan a QR code using the camera or upload an image to detect suspicious URLs.</p>
+                    <div class="empty-features">
+                        <div class="empty-feature">
+                            <span>⚡</span>
+                            <span>Instant URL analysis</span>
+                        </div>
+                        <div class="empty-feature">
+                            <span>🧬</span>
+                            <span>Phishing detection</span>
+                        </div>
+                        <div class="empty-feature">
+                            <span>📊</span>
+                            <span>Risk level scoring</span>
+                        </div>
+                        <div class="empty-feature">
+                            <span>🛡️</span>
+                            <span>Security recommendations</span>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Analyzing URL security...</p>
+                </div>
+
+                
+                <div id="result"></div>
+            </div>
+        </div>
+
+        
+        <div class="panel panel-right">
+            <div class="panel-header">
+                <span class="panel-icon">📷</span>
+                <h2>QR Detection</h2>
+            </div>
+            <div class="panel-body">
+
+                
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('camera')">📷 Camera Scan</button>
+                    <button class="tab" onclick="switchTab('upload')">📤 Upload Image</button>
+                </div>
+
+                
+                <div id="camera-tab" class="tab-content active">
+                    <div class="video-container" id="videoContainer" style="display: none;">
+                        <video id="video" autoplay playsinline></video>
+                        <div class="scan-overlay">
+                            <div class="scan-corners"></div>
+                        </div>
+                    </div>
+                    <button id="startBtn" class="btn btn-primary" onclick="startCamera()">
+                        <span class="btn-icon">📷</span> Start Camera
+                    </button>
+                    <button id="stopBtn" class="btn btn-secondary" onclick="stopCamera()" style="display: none;">
+                        <span class="btn-icon">⏹️</span> Stop Camera
+                    </button>
+                    <div class="scan-tip">
+                        <span>💡</span>
+                        <span>Point your camera at a QR code to auto-detect and analyze</span>
+                    </div>
+                </div>
+
+                
+                <div id="upload-tab" class="tab-content">
+                    <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+                        <div class="upload-icon">📸</div>
+                        <h3>Click to upload or drag QR code image</h3>
+                        <p>PNG, JPG, or JPEG files supported</p>
+                    </div>
+                    <input type="file" id="fileInput" accept="image/*" onchange="handleFileSelect(event)">
+                </div>
+
+                
+                <div id="previewContainer" class="preview-container" style="display:none;">
+                    <h4>Uploaded Image:</h4>
+                    <img id="previewImg" class="preview-img" alt="Uploaded QR code">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+
+    <script src="{{ url_for('static', filename='js/qr.js') }}"></script>
+</body>
+</html>

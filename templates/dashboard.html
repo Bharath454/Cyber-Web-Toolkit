@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CWT Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='images/lock.png') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="dashboard-entrance" id="dashEntrance">
+        <div class="entrance-lock">
+            <div class="entrance-shackle"></div>
+            <div class="entrance-base">
+                <div class="entrance-keyhole"></div>
+            </div>
+        </div>
+        <div class="entrance-granted">Welcome In ✓</div>
+    </div>
+
+    
+    <div class="bg-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="navbar-left">
+            <div class="navbar-brand">
+                <div class="brand-icon"><img src="../static/images/lock.png" height="50px" width="50px"></div>
+                <div class="brand-text">
+                    <h1>Cyber Web Toolkit</h1>
+                    <span class="brand-tagline">Security Tools Suite</span>
+                </div>
+            </div>
+
+            <div class="navbar-tabs">
+                <button class="nav-tab active" id="tab-description" data-tab="description">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    Description
+                </button>
+                <button class="nav-tab" id="tab-tools" data-tab="tools">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                    Tools
+                </button>
+                <button class="nav-tab" id="tab-about" data-tab="about">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    About
+                </button>
+                <button class="nav-tab" id="tab-help" data-tab="help">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    Help
+                </button>
+                <button class="nav-tab" id="tab-settings" data-tab="settings">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    Settings
+                </button>
+            </div>
+        </div>
+
+        <div class="navbar-actions">
+            <a href="{{ url_for('logout') }}" class="logout-btn" id="logout-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                Logout
+            </a>
+        </div>
+    </nav>
+
+    
+    <section class="tab-panel active" id="panel-description">
+        <div class="description-container">
+            <div class="profile-section">
+                <div class="profile-avatar" id="profile-avatar">
+                    <span class="avatar-letter">{{ username[0] | upper }}</span>
+                    <div class="avatar-ring"></div>
+                </div>
+                <div class="profile-info">
+                    <h2 class="profile-name">Welcome back, <span class="username-highlight">{{ username }}</span> 👋</h2>
+                    <p class="profile-role">Cybersecurity Analyst</p>
+                    <div class="profile-status">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Online</span>
+                    </div>
+                </div>
+            </div>
+            <div class="description-content">
+                <div class="desc-card">
+                    <div class="desc-card-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3>About CWT</h3>
+                    <p>Cyber Web Toolkit (CWT) is a comprehensive suite of cybersecurity tools designed for analysts, penetration testers, and security enthusiasts.</p>
+                </div>
+                <div class="desc-card">
+                    <div class="desc-card-icon accent-purple">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    </div>
+                    <h3>Tools Overview</h3>
+                    <p>Access a growing collection of security tools including <strong>Metadata Scanner</strong>, <strong>QR Code Detector</strong>, <strong>File Integrity Checker</strong>, and <strong>Crypto Lab</strong>.</p>
+                </div>
+                <div class="desc-card">
+                    <div class="desc-card-icon accent-green">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    </div>
+                    <h3>Getting Started</h3>
+                    <p>Click on the <strong>"Tools"</strong> tab to browse and launch any available tool. Each tool opens in a new tab so you can work with multiple tools simultaneously.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="tab-panel" id="panel-tools">
+        <div class="tools-container">
+            <div class="tools-header">
+                <h2>Security Tools</h2>
+                <p>Select a tool below to get started with your cybersecurity workflow.</p>
+            </div>
+            <div class="tool-grid">
+                <div class="tool-card" id="card-metadata">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="icon-wrapper"><img src="{{ url_for('static', filename='images/location.png') }}" alt="Metadata Scanner" height="32" width="32"></div>
+                        <h3>Metadata Scanner</h3>
+                        <p>Analyze files to uncover hidden metadata and information.</p>
+                        <button onclick="openTool('{{ url_for('metadata_scanner_page') }}', 'Metadata Scanner')" class="tool-link" id="link-metadata">Open Tool <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+                    </div>
+                </div>
+                <div class="tool-card" id="card-qr">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="icon-wrapper"><img src="{{ url_for('static', filename='images/QR.jpg') }}" alt="QR Detector" height="32" width="32"></div>
+                        <h3>Suspicious QR Detector</h3>
+                        <p>Scan QR codes to detect malicious or phishing URLs.</p>
+                        <button onclick="openTool('{{ url_for('qr_detector_page') }}', 'QR Detector')" class="tool-link" id="link-qr">Open Tool <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+                    </div>
+                </div>
+                <div class="tool-card" id="card-integrity">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="icon-wrapper"><img src="{{ url_for('static', filename='images/data-protection.png') }}" alt="File Integrity" height="32" width="32"></div>
+                        <h3>File Integrity Checker</h3>
+                        <p>Verify file integrity using cryptographic hash comparison.</p>
+                        <button onclick="openTool('{{ url_for('file_integrity_page') }}', 'File Integrity')" class="tool-link" id="link-integrity">Open Tool <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+                    </div>
+                </div>
+                <div class="tool-card" id="card-crypto">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="icon-wrapper"><img src="{{ url_for('static', filename='images/encryption.png') }}" alt="Crypto Lab" height="32" width="32"></div>
+                        <h3>CrYpTo_LaB</h3>
+                        <p>Cryptography playground like CyberChef &amp; dCode.</p>
+                        <button onclick="openTool('{{ url_for('crypto_lab') }}', 'CrYpTo_LaB')" class="tool-link" id="link-crypto">Open Tool <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="tab-panel" id="panel-about">
+        <div class="about-container">
+            <div class="about-hero">
+                <div class="about-hero-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <h2>About <span class="gradient-text">Cyber Web Toolkit</span></h2>
+                <p class="about-subtitle">A comprehensive cybersecurity platform built for modern security professionals</p>
+                <div class="about-badges">
+                    <span class="about-badge">v1.0.0</span>
+                    <span class="about-badge badge-green">Active Development</span>
+                    <span class="about-badge badge-purple">Open Source</span>
+                </div>
+            </div>
+
+            <div class="about-project-card">
+                <h3>🎯 Project Overview</h3>
+                <p>Cyber Web Toolkit (CWT) is a full-stack cybersecurity web application built with <strong>Python Flask</strong> on the backend and modern <strong>HTML/CSS/JS</strong> on the frontend. It provides a unified dashboard to access multiple security tools, each designed to assist cybersecurity analysts, penetration testers, and enthusiasts in their daily workflows.</p>
+                <p>The project features a secure authentication system with hashed passwords, session management, and a modular blueprint architecture allowing easy addition of new tools.</p>
+                <div class="tech-stack">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Flask</span>
+                    <span class="tech-tag">SQLite</span>
+                    <span class="tech-tag">HTML5</span>
+                    <span class="tech-tag">CSS3</span>
+                    <span class="tech-tag">JavaScript</span>
+                </div>
+            </div>
+
+            <h3 class="about-section-title">🔧 Tools Breakdown</h3>
+            <div class="about-tools-grid">
+                <div class="about-tool-card">
+                    <div class="about-tool-icon" style="--accent: #818cf8;">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </div>
+                    <h4>Metadata Scanner</h4>
+                    <p>Extracts hidden metadata from uploaded files including images, documents, and PDFs. Reveals EXIF data, GPS coordinates, author info, camera details, and more. Supports PNG, JPEG, PDF, DOCX, and other formats.</p>
+                    <div class="about-tool-features">
+                        <span>📍 GPS Extraction</span>
+                        <span>📸 EXIF Data</span>
+                        <span>📄 Document Info</span>
+                    </div>
+                </div>
+                <div class="about-tool-card">
+                    <div class="about-tool-icon" style="--accent: #f43f5e;">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>
+                    </div>
+                    <h4>Suspicious QR Detector</h4>
+                    <p>Scans and decodes QR codes from uploaded images to detect potentially malicious or phishing URLs embedded in them. Uses URL analysis to flag suspicious domains and patterns.</p>
+                    <div class="about-tool-features">
+                        <span>🔗 URL Analysis</span>
+                        <span>⚠️ Threat Detection</span>
+                        <span>📱 QR Decode</span>
+                    </div>
+                </div>
+                <div class="about-tool-card">
+                    <div class="about-tool-icon" style="--accent: #22c55e;">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h4>File Integrity Checker</h4>
+                    <p>Verifies file integrity by computing and comparing cryptographic hashes (MD5, SHA-1, SHA-256). Monitors files for unauthorized modifications and maintains a hash history database.</p>
+                    <div class="about-tool-features">
+                        <span>🔐 SHA-256</span>
+                        <span>📊 Hash History</span>
+                        <span>✅ Verification</span>
+                    </div>
+                </div>
+                <div class="about-tool-card">
+                    <div class="about-tool-icon" style="--accent: #fbbf24;">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </div>
+                    <h4>CrYpTo_LaB</h4>
+                    <p>A CyberChef-inspired cryptography playground supporting multiple encoding/decoding and encryption/decryption operations. Features a drag-and-drop recipe pipeline with auto-bake functionality.</p>
+                    <div class="about-tool-features">
+                        <span>🔑 Encryption</span>
+                        <span>📝 Encoding</span>
+                        <span>⚡ Auto-bake</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="tab-panel" id="panel-help">
+        <div class="help-container">
+            <div class="help-header">
+                <h2>🤖 AI Help Assistant</h2>
+                <p>Ask any question about CWT tools, cybersecurity, or troubleshooting</p>
+            </div>
+            <div class="chatbot-wrapper">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="chat-message bot-message">
+                        <div class="chat-avatar bot-avatar">🤖</div>
+                        <div class="chat-bubble">
+                            <p>Hello! I'm the <strong>CWT AI Assistant</strong>. I can help you with:</p>
+                            <ul>
+                                <li>🔧 How to use each tool</li>
+                                <li>🛡️ Cybersecurity concepts</li>
+                                <li>❓ Troubleshooting issues</li>
+                                <li>📖 Understanding scan results</li>
+                            </ul>
+                            <p>Ask me anything!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-quick-actions">
+                    <button class="quick-btn" onclick="sendQuickMessage('How do I use the Metadata Scanner?')">📍 Metadata Scanner</button>
+                    <button class="quick-btn" onclick="sendQuickMessage('How does the QR Detector work?')">📱 QR Detector</button>
+                    <button class="quick-btn" onclick="sendQuickMessage('How to check file integrity?')">🔐 File Integrity</button>
+                    <button class="quick-btn" onclick="sendQuickMessage('How to use Crypto Lab?')">🔑 Crypto Lab</button>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Type your question here..." autocomplete="off">
+                    <button id="chat-send-btn" onclick="sendChatMessage()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="tab-panel" id="panel-settings">
+        <div class="settings-container">
+            <div class="settings-header">
+                <h2>⚙️ Settings</h2>
+                <p>Manage your account, appearance, and application preferences</p>
+            </div>
+            <div class="settings-grid">
+
+                
+                <div class="settings-section">
+                    <div class="settings-section-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <h3>Account Settings</h3>
+                    </div>
+                    <div class="setting-item">
+                        <label>Username</label>
+                        <div class="setting-input-group">
+                            <input type="text" id="setting-username" value="{{ username }}" placeholder="Enter new username">
+                            <button class="setting-save-btn" onclick="updateSetting('username')">Save</button>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label>Email</label>
+                        <div class="setting-input-group">
+                            <input type="email" id="setting-email" placeholder="Enter new email">
+                            <button class="setting-save-btn" onclick="updateSetting('email')">Save</button>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label>Change Password</label>
+                        <div class="setting-input-group">
+                            <input type="password" id="setting-password" placeholder="Enter new password">
+                            <button class="setting-save-btn" onclick="updateSetting('password')">Save</button>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label>Two-Factor Authentication</label>
+                        <div class="setting-toggle-group">
+                            <span class="toggle-label" id="2fa-label">Disabled</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="setting-2fa" onchange="toggle2FA()">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="settings-section">
+                    <div class="settings-section-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        <h3>Appearance</h3>
+                    </div>
+                    <div class="setting-item">
+                        <label>Theme</label>
+                        <div class="theme-toggle">
+                            <button class="theme-btn active" id="theme-dark" onclick="setTheme('dark')">🌙 Dark</button>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label>Accent Color</label>
+                        <div class="color-picker-group">
+                            <div class="color-swatch active" style="--swatch-color: #00f5ff" data-color="#00f5ff" onclick="setAccentColor(this)"></div>
+                            <div class="color-swatch" style="--swatch-color: #6366f1" data-color="#6366f1" onclick="setAccentColor(this)"></div>
+                            <div class="color-swatch" style="--swatch-color: #f43f5e" data-color="#f43f5e" onclick="setAccentColor(this)"></div>
+                            <div class="color-swatch" style="--swatch-color: #22c55e" data-color="#22c55e" onclick="setAccentColor(this)"></div>
+                            <div class="color-swatch" style="--swatch-color: #fbbf24" data-color="#fbbf24" onclick="setAccentColor(this)"></div>
+                            <div class="color-swatch" style="--swatch-color: #f97316" data-color="#f97316" onclick="setAccentColor(this)"></div>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label>Font Size</label>
+                        <div class="font-size-group">
+                            <button class="font-btn" onclick="setFontSize('small')">A<small>−</small></button>
+                            <button class="font-btn active" onclick="setFontSize('medium')">A</button>
+                            <button class="font-btn" onclick="setFontSize('large')">A<small>+</small></button>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="settings-section">
+                    <div class="settings-section-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                        <h3>Scan Preferences</h3>
+                    </div>
+                    <div class="setting-item">
+                        <label>Max File Upload Size</label>
+                        <select id="setting-max-upload" class="setting-select" onchange="saveScanPref('maxUpload', this.value)">
+                            <option value="5">5 MB</option>
+                            <option value="10" selected>10 MB</option>
+                            <option value="25">25 MB</option>
+                            <option value="50">50 MB</option>
+                            <option value="100">100 MB</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Enable Deep Scan</label>
+                        <div class="setting-toggle-group">
+                            <span class="toggle-label" id="deepscan-label">Disabled</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="setting-deepscan" onchange="toggleDeepScan()">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label>Auto-delete uploaded files after scan</label>
+                        <div class="setting-toggle-group">
+                            <span class="toggle-label" id="autodelete-label">Disabled</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="setting-autodelete" onchange="toggleAutoDelete()">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="settings-section">
+                    <div class="settings-section-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        <h3>Data Management</h3>
+                    </div>
+                    <div class="setting-item">
+                        <label>Clear Scan History</label>
+                        <button class="setting-danger-btn" onclick="clearScanHistory()">🗑️ Clear History</button>
+                    </div>
+                    <div class="setting-item">
+                        <label>Delete Uploaded Files</label>
+                        <button class="setting-danger-btn" onclick="deleteUploads()">🗑️ Delete All</button>
+                    </div>
+                    <div class="setting-item">
+                        <label>Export Scan Logs</label>
+                        <button class="setting-export-btn" onclick="exportLogs()">📥 Export Logs</button>
+                    </div>
+                </div>
+
+                
+                <div class="settings-section system-info-section">
+                    <div class="settings-section-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                        <h3>System Info 📊</h3>
+                    </div>
+                    <div class="sysinfo-grid">
+                        <div class="sysinfo-item">
+                            <span class="sysinfo-label">App Version</span>
+                            <span class="sysinfo-value">v1.0.0</span>
+                        </div>
+                        <div class="sysinfo-item">
+                            <span class="sysinfo-label">Server Status</span>
+                            <span class="sysinfo-value status-online"><span class="status-indicator"></span> Online</span>
+                        </div>
+                        <div class="sysinfo-item">
+                            <span class="sysinfo-label">API Connectivity</span>
+                            <span class="sysinfo-value status-online" id="api-status"><span class="status-indicator"></span> Connected</span>
+                        </div>
+                        <div class="sysinfo-item">
+                            <span class="sysinfo-label">Python Backend</span>
+                            <span class="sysinfo-value">Flask</span>
+                        </div>
+                        <div class="sysinfo-item">
+                            <span class="sysinfo-label">Database</span>
+                            <span class="sysinfo-value">SQLite3</span>
+                        </div>
+                        <div class="sysinfo-item">
+                            <span class="sysinfo-label">Logged in as</span>
+                            <span class="sysinfo-value gradient-text">{{ username }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}?v=2"></script>
+
+</body>
+
+</html>

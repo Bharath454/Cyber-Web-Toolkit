@@ -1,0 +1,568 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f3f2ef;
+    overflow-x: hidden;
+    
+}
+
+.topbar {
+    width: 100%;
+    height: 60px;
+    background-color: #0a66c2;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.metadata tr:hover {
+    background-color: #eef3f8;
+    transition: 0.2s;
+}
+
+.metadata .card,
+#map,
+#previewImg {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.upload-box button {
+    background: #0a66c2;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.upload-box button:active {
+    transform: scale(0.96);
+}
+
+.upload-box.dragover {
+    border: 2px dashed #0a66c2;
+    background: #eef3f8;
+}
+
+.loader {
+    border-width: 5px;
+    border-color: #ccc;
+    border-top-color: #0a66c2;
+}
+
+body.dark {
+    background: #1a1a1a;
+    color: white;
+}
+
+body.dark .card {
+    background: #222;
+    color: white;
+    box-shadow: none;
+}
+
+.topbar .logo {
+    font-size: 23px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.topbar .logo1 {
+    font-size: 16px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.loco{
+    transform: rotate(9deg); 
+    transition: 0.3s ease;
+}
+
+.topbar nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.topbar nav a:hover {
+    text-decoration: underline;
+}
+
+#downloadPdfBtn {
+    background-color: #0A66C2;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+    display: none;
+    
+}
+
+#downloadPdfBtn:hover {
+    background-color: #004182;
+    transform: translateY(-2px);
+}
+
+#downloadPdfBtn:active {
+    background-color: #00315f;
+    transform: translateY(0);
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 15px 20px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.upload-box {
+    display: flex;
+    height: 35px;
+    gap: 12px;
+    margin-bottom: 49px;
+    flex-wrap: wrap;
+    
+}
+
+.upload-box input[type="file"] {
+    flex: 1;
+    padding: 14px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.upload-box button {
+    background-color: #0a66c2;
+    color: white;
+    font-weight: 600;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-box button:hover {
+    background-color: #004182;
+}
+
+.upload-box .btn-clear {
+    background: rgb(210, 66, 66);
+    color: white;
+}
+
+.upload-box .btn-clear:hover {
+    background: #a52222;
+}
+
+.metadata .card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 80px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    
+}
+
+.metadata h2 {
+    color: #0a66c2;
+    margin-top: 0;
+    font-size: 22px;
+}
+
+.metadata table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.metadata td {
+    padding: 10px 1px;
+    border-bottom: 1px solid #e0e0e0;
+    word-break: break-word;
+}
+
+.metadata td:first-child {
+    width: 35%;
+    min-width: 140px;
+    color: #333;
+}
+
+.metadata td:last-child {
+    color: #555;
+}
+
+.metadata tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.map {
+    height: 400px;
+    width: 100%;
+    
+    max-width: 100%;
+    margin-top: 20px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    overflow: hidden;
+}
+
+html,
+body {
+    width: 100%;
+    overflow-x: hidden !important;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.loader {
+    width: 35px;
+    height: 35px;
+    border: 4px solid #ddd;
+    border-top-color: #3498db;
+    border-radius: 50%;
+    margin: 15px auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#previewImg {
+    max-width: 250px;
+    display: none;
+    margin: 15px auto;
+    border-radius: 8px;
+    box-shadow: 0px 0px 6px #777;
+}
+
+.gps-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.gps-found {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.gps-not-found {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.no-exif-note {
+    background: #fef9c3;
+    border: 1px solid #fbbf24;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #78350f;
+}
+
+.info-note {
+    background: #e0f2fe;
+    border: 1px solid #7dd3fc;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #0c4a6e;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0a66c2;
+    margin: 15px 0 8px 0;
+    border-bottom: 2px solid #0a66c2;
+    padding-bottom: 4px;
+}
+
+/* ----- Category badge ----- */
+.category-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.badge-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 8px 0 4px 0;
+    align-items: center;
+}
+
+/* ----- Hash display ----- */
+.hash-display {
+    margin: 10px 0;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+}
+
+.hash-label {
+    font-weight: 600;
+    color: #475569;
+    white-space: nowrap;
+}
+
+.hash-value {
+    font-family: 'Consolas', 'Courier New', monospace;
+    color: #64748b;
+    word-break: break-all;
+    user-select: all;
+    cursor: pointer;
+}
+
+.hash-value:hover {
+    color: #0a66c2;
+}
+
+/* ----- Supported file types banner ----- */
+.supported-banner {
+    background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 50%, #fefce8 100%);
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 28px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.banner-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e40af;
+    margin-bottom: 12px;
+}
+
+.banner-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.chip:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.chip-image    { background: #ede9fe; color: #6d28d9; }
+.chip-doc      { background: #dbeafe; color: #1e40af; }
+.chip-data     { background: #dcfce7; color: #166534; }
+.chip-audio    { background: #fce7f3; color: #9d174d; }
+.chip-video    { background: #f3e8ff; color: #7e22ce; }
+.chip-archive  { background: #f5f5f4; color: #57534e; }
+.chip-code     { background: #cffafe; color: #0e7490; }
+.chip-generic  { background: #f1f5f9; color: #475569; }
+
+/* =========================================================
+   METADATA — RESPONSIVE MEDIA QUERIES
+   ========================================================= */
+
+/* Medium screens (max 960px) */
+@media (max-width: 960px) {
+    .container {
+        max-width: 100%;
+        margin: 24px auto;
+        padding: 12px 16px;
+    }
+
+    .topbar {
+        padding: 10px 16px;
+    }
+}
+
+/* Tablets (max 768px) */
+@media (max-width: 768px) {
+    .topbar {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px 14px;
+        gap: 8px;
+    }
+
+    .topbar .logo {
+        font-size: 18px;
+    }
+
+    .topbar .logo1 {
+        font-size: 13px;
+    }
+
+    .container {
+        margin: 20px auto;
+        padding: 10px 14px;
+    }
+
+    .upload-box {
+        flex-direction: column;
+        height: auto;
+        gap: 10px;
+        margin-bottom: 28px;
+    }
+
+    .upload-box input[type="file"] {
+        padding: 10px;
+    }
+
+    .upload-box button {
+        width: 100%;
+        padding: 10px 16px;
+        font-size: 15px;
+    }
+
+    .metadata .card {
+        padding: 16px;
+    }
+
+    .metadata h2 {
+        font-size: 18px;
+    }
+
+    .metadata td:first-child {
+        width: 40%;
+        min-width: 110px;
+        font-size: 13px;
+    }
+
+    .metadata td:last-child {
+        font-size: 13px;
+    }
+
+    .map {
+        height: 280px;
+    }
+
+    .supported-banner {
+        padding: 14px 16px;
+    }
+
+    #downloadPdfBtn {
+        width: 100%;
+        font-size: 14px;
+        padding: 10px 16px;
+    }
+}
+
+/* Small phones (max 480px) */
+@media (max-width: 480px) {
+    .topbar {
+        padding: 8px 12px;
+    }
+
+    .topbar .logo {
+        font-size: 16px;
+    }
+
+    .topbar .logo1 {
+        display: none;
+    }
+
+    .container {
+        padding: 8px 10px;
+        margin: 12px auto;
+    }
+
+    .upload-box {
+        gap: 8px;
+    }
+
+    .metadata td {
+        padding: 8px 1px;
+        font-size: 12px;
+    }
+
+    .metadata td:first-child {
+        width: 42%;
+        min-width: 90px;
+    }
+
+    .map {
+        height: 220px;
+    }
+
+    .section-title {
+        font-size: 14px;
+    }
+
+    .hash-display {
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: 11px;
+    }
+}
+
+/* Very small phones (max 360px) */
+@media (max-width: 360px) {
+    .metadata table {
+        font-size: 11px;
+    }
+
+    .metadata td:first-child {
+        width: 38%;
+        min-width: 80px;
+    }
+
+    .map {
+        height: 180px;
+    }
+
+    .gps-badge {
+        font-size: 11px;
+        padding: 3px 9px;
+    }
+}
+
